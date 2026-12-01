@@ -513,8 +513,8 @@ def genome_wide_distribution(chromosome_length, bin_size, table):
     # Bin size
     binSize = bin_size  # this is 1MB
     
-    # Generate the list of chromosomes  (assuming 'chr1' to 'chr22')
-    chromosomes = [f'chr{i}' for i in range(1, 23)]
+    # Generate the list of chromosomes
+    chromosomes = list(chr_length.keys())
     
     # Create genomic bins based on chromosome lengths and bin size
     bins = gRanges.makeGenomicBins(chr_length, binSize, chromosomes)[::-1]

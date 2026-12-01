@@ -277,8 +277,11 @@ def classify_mutations_in_bins(chromosome_length, bin_size, merged_df):
     # Get chromosome lengths
     chr_length = formats.chrom_lengths_index(chromosome_length)
 
+    # Generate the list of chromosomes
+    chromosomes = list(chr_length.keys())
+
     # Generate bins for the genome, including 'chrX'
-    bins = gRanges.makeGenomicBins(chr_length, bin_size, [f'chr{i}' for i in range(1, 23)] + ['chrX'])[::-1]
+    bins = gRanges.makeGenomicBins(chr_length, bin_size, chromosomes)[::-1]
 
     # Classify mutations in each window of the genomic bins
     res_table = mut_bins(bins, merged_df)
